@@ -11,10 +11,6 @@ import org.firstinspires.ftc.teamcode.PSButtons;
 @TeleOp(name = "TeleOp")
 public class GenericDrivetrain extends LinearOpMode {
     public void runOpMode() {
-        boolean fieldCentric = false;
-        boolean intake_on = false;
-        boolean outtake_on = false;
-        boolean flush_on = false;
         double maxPower = 1;
 
         Motor[] motors = {
@@ -24,11 +20,6 @@ public class GenericDrivetrain extends LinearOpMode {
                 new Motor(hardwareMap, "back_right_drive")
         };
 
-        Motor intake = new Motor(hardwareMap, "intake");
-        Motor storage = new Motor(hardwareMap, "storage");
-        Motor outtake = new Motor(hardwareMap, "outtake");
-
-
         MecanumDrive drive = new MecanumDrive(motors[0], motors[1], motors[2], motors[3]);
 
         GamepadEx gamepad = new GamepadEx(gamepad1);
@@ -37,8 +28,6 @@ public class GenericDrivetrain extends LinearOpMode {
 
         while (!isStopRequested()) {
             gamepad.readButtons();
-
-
             drive.driveRobotCentric((gamepad1.left_stick_x*maxPower), (gamepad1.left_stick_y*maxPower), (gamepad1.right_stick_x*maxPower), true);
             telemetry.addLine("Robot Centric");
             telemetry.addData("FrontLeft",motors[0].getCurrentPosition());
