@@ -3,15 +3,23 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.arcrobotics.ftclib.drivebase.MecanumDrive;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.arcrobotics.ftclib.hardware.ServoEx;
 import com.arcrobotics.ftclib.hardware.motors.Motor;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImpl;
+
 import org.firstinspires.ftc.teamcode.PSButtons;
 
 @TeleOp(name = "TeleOp")
 public class GenericDrivetrain extends LinearOpMode {
     public void runOpMode() {
         double maxPower = 1;
+        Motor intake=new Motor(hardwareMap,"intake");
+        Motor output = new Motor(hardwareMap,"output");
+        Servo leftIntake = hardwareMap.get(Servo.class, "leftIntake");
+        Servo rightIntake = hardwareMap.get(Servo.class, "rightIntake");
 
         Motor[] motors = {
                 new Motor(hardwareMap, "front_left_drive"),
@@ -29,6 +37,27 @@ public class GenericDrivetrain extends LinearOpMode {
         while (!isStopRequested()) {
             gamepad.readButtons();
             drive.driveRobotCentric((gamepad1.left_stick_x*maxPower), (gamepad1.left_stick_y*maxPower), (gamepad1.right_stick_x*maxPower), true);
+
+
+            if(gamepad.isDown(GamepadKeys.Button.RIGHT_BUMPER)){
+                intake.set(1);
+                leftIntake.
+            }
+
+            boolean stateST = false;
+            if(gamepad.wasJustPressed(GamepadKeys.Button.RIGHT_BUMPER)){
+                if(! stateST){
+                    output.set(1);
+                    stateST = true;
+                }
+                else{
+                    output.set(0);
+                    stateST = false;
+                }
+
+
+            }
+
             telemetry.addLine("Robot Centric");
             telemetry.addData("FrontLeft",motors[0].getCurrentPosition());
             telemetry.addData("BackLeft",motors[1].getCurrentPosition());
