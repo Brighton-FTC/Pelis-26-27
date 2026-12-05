@@ -16,10 +16,10 @@ import org.firstinspires.ftc.teamcode.PSButtons;
 public class GenericDrivetrain extends LinearOpMode {
     public void runOpMode() {
         double maxPower = 1;
-        Motor intake=new Motor(hardwareMap,"intake");
-        Motor output = new Motor(hardwareMap,"output");
-        Servo leftIntake = hardwareMap.get(Servo.class, "leftIntake");
-        Servo rightIntake = hardwareMap.get(Servo.class, "rightIntake");
+        //Motor intake=new Motor(hardwareMap,"intake");
+        //Motor output = new Motor(hardwareMap,"output");
+        //Servo leftIntake = hardwareMap.get(Servo.class, "leftIntake");
+        //Servo rightIntake = hardwareMap.get(Servo.class, "rightIntake");
 
         Motor[] motors = {
                 new Motor(hardwareMap, "front_left_drive"),
@@ -38,7 +38,7 @@ public class GenericDrivetrain extends LinearOpMode {
             gamepad.readButtons();
             drive.driveRobotCentric((gamepad1.left_stick_x*maxPower), (gamepad1.left_stick_y*maxPower), (gamepad1.right_stick_x*maxPower), true);
 
-
+            /*
             if(gamepad.isDown(GamepadKeys.Button.RIGHT_BUMPER)){
                 intake.set(1);
                 leftIntake.
@@ -57,6 +57,7 @@ public class GenericDrivetrain extends LinearOpMode {
 
 
             }
+            */
 
             telemetry.addLine("Robot Centric");
             telemetry.addData("FrontLeft",motors[0].getCurrentPosition());
