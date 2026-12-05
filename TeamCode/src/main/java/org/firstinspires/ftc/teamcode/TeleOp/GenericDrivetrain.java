@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.PSButtons;
 
 @TeleOp(name = "TeleOp")
 public class GenericDrivetrain extends LinearOpMode {
+    @Override
     public void runOpMode() {
         double maxPower = 1;
         //Motor intake=new Motor(hardwareMap,"intake");
